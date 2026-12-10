@@ -33,9 +33,13 @@ export function Header() {
         <nav className={`main-nav${open ? " open" : ""}`} aria-label="Main navigation">
           <Link href="/" onClick={() => setOpen(false)}>Home</Link>
           <Link href="/providers" onClick={() => setOpen(false)}>Providers</Link>
-          <Link href="/register" onClick={() => setOpen(false)}>Register as a provider</Link>
+          <Link href="/services" onClick={() => setOpen(false)}>Services</Link>
+          <Link href="/how-it-works" onClick={() => setOpen(false)}>How it works</Link>
+          <Link href="/messages" onClick={() => setOpen(false)}>Messages</Link>
           <Link href="/safety" onClick={() => setOpen(false)}>Safety</Link>
+          <Link href="/faq" onClick={() => setOpen(false)}>FAQ</Link>
           <Link href="/account" onClick={() => setOpen(false)}>Account</Link>
+          <Link href="/signup" onClick={() => setOpen(false)}>Sign up</Link>
           <Link href="/admin" onClick={() => setOpen(false)}>Admin</Link>
         </nav>
       </div>
@@ -57,12 +61,18 @@ export function Footer() {
         <div>
           <h3>Explore</h3>
           <p><Link href="/providers">Find a therapist</Link></p>
+          <p><Link href="/services">Services guide</Link></p>
+          <p><Link href="/how-it-works">How it works</Link></p>
           <p><Link href="/register">Register as a provider</Link></p>
           <p><Link href="/request">Request contact</Link></p>
+          <p><Link href="/messages">Messages</Link></p>
         </div>
         <div>
           <h3>Trust</h3>
-          <p><Link href="/safety">Safety &amp; Terms</Link></p>
+          <p><Link href="/safety">Trust &amp; Safety centre</Link></p>
+          <p><Link href="/safety-rules">Safety rules</Link></p>
+          <p><Link href="/terms">Terms</Link></p>
+          <p><Link href="/faq">FAQ</Link></p>
           <p><Link href="/account">Your account</Link></p>
           <p><Link href="/admin">Admin demo</Link></p>
         </div>

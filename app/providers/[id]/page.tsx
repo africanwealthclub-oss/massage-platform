@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProvider, PROVIDERS } from "@/lib/data";
-import { Monogram, VerifiedBadge, ServicePriceList } from "@/components/ProviderCard";
+import { getProvider, PROVIDERS, IMAGES } from "@/lib/data";
+import { Monogram, VerifiedBadge, VerificationBadges, ServicePriceList } from "@/components/ProviderCard";
+import { ReportBlock } from "@/components/ReportBlock";
 
 export function generateStaticParams() {
   return PROVIDERS.map((p) => ({ id: p.id }));
@@ -22,6 +23,13 @@ export default async function ProviderDetailPage({
         <Link href="/providers">← Back to providers</Link>
       </p>
 
+      <img
+        className="img-banner"
+        style={{ marginTop: 16 }}
+        src={IMAGES.spaStillLife.src}
+        alt={IMAGES.spaStillLife.alt}
+      />
+
       <div className="detail-head">
         <div className="provider-top">
           <Monogram firstName={provider.firstName} gender={provider.gender} />
@@ -35,10 +43,26 @@ export default async function ProviderDetailPage({
             <p className="avail">Available: {provider.availability}</p>
           </div>
         </div>
+        <div style={{ marginTop: 14 }}>
+          <VerificationBadges verification={provider.verification} />
+          <p className="hint" style={{ marginTop: 8 }}>
+            {provider.verified
+              ? "All three checks passed — phone, identity and profile."
+              : "Verification is still in progress for this profile. Phone is verified; identity and profile checks are pending."}
+          </p>
+        </div>
         <p style={{ marginTop: 16 }}>{provider.about}</p>
+        <p className="hint" style={{ marginTop: 8 }}>
+          Profile photo is an initials monogram in this demo — real providers never have
+          to show a photo of themselves, and a home address or personal phone number is
+          never shown publicly.
+        </p>
         <div className="card-actions" style={{ marginTop: 16 }}>
           <Link className="btn" href={`/request?provider=${provider.id}`}>
             Request contact
+          </Link>
+          <Link className="btn btn-outline" href={`/messages?provider=${provider.id}`}>
+            Message in the app
           </Link>
         </div>
         <p className="hint">
@@ -61,6 +85,7 @@ export default async function ProviderDetailPage({
           </p>
           <h3 style={{ marginTop: 16 }}>Area</h3>
           <p>{provider.area}, Accra</p>
+          <p className="hint">Service area only — a home address is never shown.</p>
           <h3 style={{ marginTop: 16 }}>Experience</h3>
           <p>{provider.yearsExperience} years (sample)</p>
         </section>
@@ -72,6 +97,10 @@ export default async function ProviderDetailPage({
           <p><strong>No reviews yet.</strong></p>
           <p>Reviews appear here after verified bookings.</p>
         </div>
+      </section>
+
+      <section className="panel" style={{ marginTop: 16 }} aria-label="Report or block">
+        <ReportBlock providerId={provider.id} providerName={provider.firstName} />
       </section>
 
       <div className="sample-notice">

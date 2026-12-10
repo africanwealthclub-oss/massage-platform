@@ -11,15 +11,28 @@ therapists in Accra, Ghana.
 
 ## Pages
 
-- `/` — Home: search by area / service / gender, sample provider cards,
-  How it works, Trust & Safety
-- `/providers` — Provider list with the same filters
-- `/providers/[id]` — Provider detail, services with GHS prices, empty-state reviews
-- `/register` — Provider registration demo flow (details → phone → ID)
-- `/account` — Customer account: profile, saved providers, past requests, notifications
+- `/` — Home: search by area / service / arrangement / gender, sample provider cards, services guide preview, How it works (both journeys), Trust & Safety, FAQ preview
+- `/providers` — Provider list with the same filters (supports `?service=`)
+- `/providers/[id]` — Provider detail, three verification badges, services with GHS prices, empty-state reviews, Report & Block
+- `/services` — Services guide (Relaxation / Recovery) with sample price ranges
+- `/how-it-works` — Customer journey and provider journey in full
+- `/faq` — Frequently asked questions
+- `/signup` — Customer account creation (free, phone hidden)
+- `/account` — Customer account: profile, saved providers, past requests, blocked providers, notifications
 - `/request` — Private contact request flow (phone numbers never shown)
-- `/safety` — Safety & Terms
-- `/admin` — Admin dashboard demo (see `SIGNIN.md` for the demo login)
+- `/messages` — Secure in-app messaging (numbers hidden, sample threads)
+- `/register` — Provider registration demo flow (details → phone → ID → $10/month demo payment → create profile)
+- `/safety` — Trust & Safety centre
+- `/safety-rules` — Safety rules, code of conduct, suspicious-account detection
+- `/terms` — Terms
+- `/admin` — Admin dashboard demo (see `SIGNIN.md` for the demo login): overview, verifications, providers, users, subscriptions + payments view, requests, reports moderation queue, flagged accounts, reviews, featured (coming later)
+
+## PWA
+
+The site ships a web app manifest (`/manifest.webmanifest`), an app icon (`/icon.svg`)
+and a minimal service worker (`/sw.js`), with an install banner when the browser offers
+installation. Provider avatars stay as initials monograms — no real people's photos.
+Wellness ambiance images are remote Unsplash URLs (visually checked, no people).
 
 ## Honesty rules
 

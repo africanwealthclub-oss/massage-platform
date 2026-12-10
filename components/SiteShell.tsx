@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { DemoBanner, Footer, Header } from "@/components/Site";
+import { InstallPrompt } from "@/components/InstallPrompt";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,6 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <DemoBanner />
       <Header />
       <main>{children}</main>
+      <InstallPrompt />
       <Footer />
     </>
   );

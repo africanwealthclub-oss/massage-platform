@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PROVIDERS } from "@/lib/data";
+import { PROVIDERS, IMAGES, SERVICE_GUIDE, FAQS } from "@/lib/data";
 import { ProviderCard } from "@/components/ProviderCard";
-import { FilterControls, applyFilters, type Filters } from "@/components/Filters";
+import { FilterControls, applyFilters, EMPTY_FILTERS, type Filters } from "@/components/Filters";
 
 export default function HomePage() {
-  const [filters, setFilters] = useState<Filters>({ area: "", service: "", gender: "Any" });
+  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const results = applyFilters(PROVIDERS, filters);
 
   return (
@@ -30,7 +30,7 @@ export default function HomePage() {
           <FilterControls filters={filters} onChange={setFilters} />
           <p className="hint" style={{ marginTop: 12 }}>
             {results.length} therapist{results.length === 1 ? "" : "s"} available
-            {filters.area || filters.service || filters.gender !== "Any" ? " matching your search" : " in Accra"}.
+            {filters.area || filters.service || filters.gender !== "Any" || filters.arrangement ? " matching your search" : " in Accra"}.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export default function HomePage() {
           {results.length === 0 ? (
             <div className="empty-state" style={{ marginTop: 20 }}>
               <p><strong>No therapists match your search yet.</strong></p>
-              <p>Try a different area, service or gender filter.</p>
+              <p>Try a different area, service, arrangement or gender filter.</p>
             </div>
           ) : (
             <div className="cards-grid">
@@ -57,47 +57,117 @@ export default function HomePage() {
           </p>
         </section>
 
+        <section className="section" aria-label="Services">
+          <h2>Services guide</h2>
+          <p className="section-intro">
+            Every service, explained simply — so you can pick the right one before you search.
+          </p>
+          <img
+            className="img-banner"
+            src={IMAGES.spaStillLife.src}
+            alt={IMAGES.spaStillLife.alt}
+            loading="lazy"
+          />
+          <div className="cards-grid" style={{ marginTop: 16 }}>
+            {SERVICE_GUIDE.slice(0, 3).map((s) => (
+              <div className="step-card" key={s.service}>
+                <h3>{s.service}</h3>
+                <p>{s.blurb}</p>
+                <p className="hint">Best for: {s.bestFor}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: 20 }}>
+            <Link className="btn btn-outline" href="/services">See the full services guide →</Link>
+          </p>
+        </section>
+
         <section className="section" aria-label="How it works">
           <h2>How it works</h2>
-          <p className="section-intro">Three simple steps — no account needed to browse.</p>
+          <p className="section-intro">Two simple journeys — one for customers, one for therapists.</p>
+          <h3>For customers</h3>
           <div className="steps">
             <div className="step-card">
               <div className="step-num">1</div>
               <h3>Search</h3>
-              <p>Choose your area, service and preferred therapist gender. Every profile shows services, prices in GHS and availability.</p>
+              <p>Choose your area, service, arrangement and preferred therapist gender. Every profile shows services, prices in GHS and availability.</p>
             </div>
             <div className="step-card">
               <div className="step-num">2</div>
-              <h3>Request contact</h3>
-              <p>Send a private contact request. Your phone number is never shown — the therapist replies through the platform.</p>
+              <h3>Find &amp; view</h3>
+              <p>Open a profile to see the three verification badges, services and prices, and the empty-state reviews section.</p>
             </div>
             <div className="step-card">
               <div className="step-num">3</div>
-              <h3>Relax</h3>
-              <p>Agree a time and place directly with your therapist. Payment is arranged between you and the therapist, not on the platform.</p>
+              <h3>Contact privately</h3>
+              <p>Send a private contact request or message in the app. Your phone number is never shown.</p>
             </div>
           </div>
+          <h3 style={{ marginTop: 28 }}>For therapists</h3>
+          <div className="steps">
+            <div className="step-card">
+              <div className="step-num">1</div>
+              <h3>Register</h3>
+              <p>Create your account with your first name, area and services.</p>
+            </div>
+            <div className="step-card">
+              <div className="step-num">2</div>
+              <h3>Verify</h3>
+              <p>Verify your phone, then submit your ID for review by our team.</p>
+            </div>
+            <div className="step-card">
+              <div className="step-num">3</div>
+              <h3>Pay &amp; get listed</h3>
+              <p>Pay $10/month, create your profile with services and prices, and get listed once approved.</p>
+            </div>
+          </div>
+          <p style={{ marginTop: 20 }}>
+            <Link className="btn btn-outline" href="/how-it-works">How it works in full →</Link>
+          </p>
         </section>
 
         <section className="section" aria-label="Trust and safety">
           <h2>Trust &amp; Safety</h2>
           <p className="section-intro">Your privacy and safety come first on every screen.</p>
-          <div className="trust-grid">
+          <img
+            className="img-banner"
+            src={IMAGES.calmPool.src}
+            alt={IMAGES.calmPool.alt}
+            loading="lazy"
+          />
+          <div className="trust-grid" style={{ marginTop: 16 }}>
             <div className="trust-card">
-              <h3>Verified ID</h3>
-              <p>Verified therapists have had their identity and credentials checked by our team. Look for the Verified badge on each profile.</p>
+              <h3>Three verification badges</h3>
+              <p>Phone verified, identity verified and profile verified — all three before the Verified badge appears.</p>
             </div>
             <div className="trust-card">
               <h3>Private contact</h3>
               <p>Your phone number is never shown to a therapist. They reply through the platform and only share their number if they choose to.</p>
             </div>
             <div className="trust-card">
-              <h3>Reviews</h3>
-              <p>Reviews appear only after verified bookings, so you can trust what you read. No invented reviews, ever.</p>
+              <h3>Report &amp; block</h3>
+              <p>Every profile has Report and Block buttons. Reports go to a human moderation queue, and flagged accounts are reviewed in admin.</p>
             </div>
           </div>
+          <p style={{ marginTop: 20, display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <Link className="btn btn-outline" href="/safety">Trust &amp; Safety centre →</Link>
+            <Link className="btn btn-outline" href="/safety-rules">Safety rules →</Link>
+            <Link className="btn btn-outline" href="/terms">Terms →</Link>
+          </p>
+        </section>
+
+        <section className="section" aria-label="Frequently asked questions">
+          <h2>Questions, answered</h2>
+          <div className="faq-list">
+            {FAQS.slice(0, 3).map((f) => (
+              <div className="faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
           <p style={{ marginTop: 20 }}>
-            <Link className="btn btn-outline" href="/safety">Read our Safety &amp; Terms →</Link>
+            <Link className="btn btn-outline" href="/faq">Read all FAQs →</Link>
           </p>
         </section>
 

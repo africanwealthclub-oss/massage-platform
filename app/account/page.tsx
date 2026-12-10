@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { PROVIDERS } from "@/lib/data";
+import { PROVIDERS, CUSTOMER_KEY, type CustomerAccount } from "@/lib/data";
+import { BLOCKED_KEY } from "@/components/ReportBlock";
 
 const REQUESTS_KEY = "asomdwoe-requests";
 const SAVED_KEY = "asomdwoe-saved";
@@ -29,6 +30,8 @@ export default function AccountPage() {
   const [requests, setRequests] = useState<SavedRequest[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const [account, setAccount] = useState<CustomerAccount | null>(null);
+  const [blocked, setBlocked] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -39,6 +42,10 @@ export default function AccountPage() {
       if (s) setSaved(JSON.parse(s));
       const p = localStorage.getItem(PREFS_KEY);
       if (p) setPrefs({ ...DEFAULT_PREFS, ...JSON.parse(p) });
+      const a = localStorage.getItem(CUSTOMER_KEY);
+      if (a) setAccount(JSON.parse(a));
+      const b = localStorage.getItem(BLOCKED_KEY);
+      if (b) setBlocked(JSON.parse(b));
     } catch {
       // ignore corrupt demo state
     }
@@ -78,18 +85,78 @@ export default function AccountPage() {
         <div>
           <section className="panel" aria-label="Profile">
             <h2>Profile</h2>
-            <div className="list-row">
-              <span><strong>Name</strong><br /><span className="provider-meta">Demo Customer (sample)</span></span>
-            </div>
-            <div className="list-row">
-              <span><strong>Area</strong><br /><span className="provider-meta">Osu, Accra (sample)</span></span>
-            </div>
-            <div className="list-row">
-              <span><strong>Phone</strong><br /><span className="provider-meta">Hidden — never shown to providers</span></span>
-            </div>
-            <p className="hint" style={{ marginTop: 10 }}>
-              In the live platform you would edit your name, area and contact details here.
+            {account ? (
+              <>
+                <div className="list-row">
+                  <span><strong>Name</strong><br /><span className="provider-meta">{account.firstName} (your account)</span></span>
+                </div>
+                <div className="list-row">
+                  <span><strong>Area</strong><br /><span className="provider-meta">{account.area}, Accra</span></span>
+                </div>
+                <div className="list-row">
+                  <span><strong>Phone</strong><br /><span className="provider-meta">Hidden — never shown to providers</span></span>
+                </div>
+                <p className="hint" style={{ marginTop: 10 }}>
+                  Account created {new Date(account.createdAt).toLocaleDateString("en-GB")} (demo, stored in this browser only).
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  You do not have an account yet. Create a free customer account to send
+                  contact requests, message therapists privately and save providers.
+                </p>
+                <p style={{ marginTop: 12 }}>
+                  <Link className="btn" href="/signup">Create your free account →</Link>
+                </p>
+                <div className="list-row" style={{ marginTop: 12 }}>
+                  <span><strong>Name</strong><br /><span className="provider-meta">Demo Customer (sample)</span></span>
+                </div>
+                <div className="list-row">
+                  <span><strong>Area</strong><br /><span className="provider-meta">Osu, Accra (sample)</span></span>
+                </div>
+                <div className="list-row">
+                  <span><strong>Phone</strong><br /><span className="provider-meta">Hidden — never shown to providers</span></span>
+                </div>
+              </>
+            )}
+            <p style={{ marginTop: 12 }}>
+              <Link className="btn btn-outline btn-small" href="/messages">Open your messages →</Link>
             </p>
+          </section>
+
+          <section className="panel" style={{ marginTop: 16 }} aria-label="Blocked providers">
+            <h2>Blocked providers</h2>
+            {blocked.length === 0 ? (
+              <p className="provider-meta">
+                No blocked providers. Use the Block button on any profile to hide them from
+                your lists and stop them messaging you.
+              </p>
+            ) : (
+              blocked.map((id) => {
+                const p = PROVIDERS.find((x) => x.id === id);
+                if (!p) return null;
+                return (
+                  <div className="list-row" key={id}>
+                    <span><strong>{p.firstName}</strong><br /><span className="provider-meta">{p.area}</span></span>
+                    <button
+                      className="btn btn-outline btn-small"
+                      onClick={() => {
+                        const next = blocked.filter((x) => x !== id);
+                        setBlocked(next);
+                        try {
+                          localStorage.setItem(BLOCKED_KEY, JSON.stringify(next));
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                    >
+                      Unblock
+                    </button>
+                  </div>
+                );
+              })
+            )}
           </section>
 
           <section className="panel" style={{ marginTop: 16 }} aria-label="Past requests">

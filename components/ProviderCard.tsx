@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Provider, formatGHS, priceRange } from "@/lib/data";
+import { Provider, Verification, formatGHS, priceRange } from "@/lib/data";
 
 export function Monogram({ firstName, gender }: { firstName: string; gender: string }) {
   return (
@@ -19,6 +19,28 @@ export function VerifiedBadge({ verified }: { verified: boolean }) {
   return <span className="badge badge-unverified">Verification pending</span>;
 }
 
+/** The three verification badges shown on every profile. */
+export function VerificationBadges({ verification }: { verification: Verification }) {
+  const items: { label: string; done: boolean }[] = [
+    { label: "Phone verified", done: verification.phone },
+    { label: "Identity verified", done: verification.identity },
+    { label: "Profile verified", done: verification.profile },
+  ];
+  return (
+    <span className="verification-badges" aria-label="Verification status">
+      {items.map((item) => (
+        <span
+          key={item.label}
+          className={`badge ${item.done ? "badge-verified" : "badge-unverified"}`}
+          title={item.done ? `${item.label}` : `${item.label} — pending`}
+        >
+          {item.done ? "✓" : "○"} {item.label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function ProviderCard({ provider }: { provider: Provider }) {
   return (
     <article className="provider-card">
@@ -34,6 +56,7 @@ export function ProviderCard({ provider }: { provider: Provider }) {
           </p>
         </div>
       </div>
+      <VerificationBadges verification={provider.verification} />
       <div className="tag-list">
         {provider.services.map((s) => (
           <span className="tag" key={s.service}>{s.service}</span>
@@ -51,6 +74,9 @@ export function ProviderCard({ provider }: { provider: Provider }) {
           Request contact
         </Link>
       </div>
+      <p className="card-foot">
+        <Link href={`/providers/${provider.id}#report`}>Report this profile</Link>
+      </p>
     </article>
   );
 }
