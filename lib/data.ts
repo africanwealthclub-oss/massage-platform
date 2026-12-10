@@ -385,6 +385,11 @@ export function priceRange(p: Provider): string {
   return `GH₵${min} - GH₵${max}`;
 }
 
+/** Lowest session price — the single "from" price shown on feed cards. */
+export function startingPrice(p: Provider): string {
+  return `GH₵${Math.min(...p.services.map((s) => s.price))}`;
+}
+
 export function formatGHS(n: number): string {
   return `GH₵${n}`;
 }

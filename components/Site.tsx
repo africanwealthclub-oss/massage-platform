@@ -27,9 +27,9 @@ export function Header() {
           className="nav-toggle"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          aria-label="Toggle navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
         >
-          {open ? "✕ Close" : "☰ Menu"}
+          <span className="avatar-btn" aria-hidden="true">👤</span>
         </button>
         <nav className={`main-nav${open ? " open" : ""}`} aria-label="Main navigation">
           <Link href="/" onClick={() => setOpen(false)}>Home</Link>
@@ -95,9 +95,9 @@ export function BottomTabBar() {
   const pathname = usePathname();
   const tabs = [
     { href: "/", label: "Home", icon: "⌂" },
-    { href: "/providers", label: "Providers", icon: "◉" },
-    { href: "/messages", label: "Messages", icon: "✉" },
-    { href: "/account", label: "Account", icon: "👤" },
+    { href: "/providers", label: "Search", icon: "⌕" },
+    { href: "/saved", label: "Saved", icon: "♥" },
+    { href: "/account", label: "Profile", icon: "👤" },
   ];
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

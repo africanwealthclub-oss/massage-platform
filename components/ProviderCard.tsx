@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Provider, Verification, formatGHS, priceRange, PROVIDER_COVERS } from "@/lib/data";
+import { Provider, Verification, formatGHS, PROVIDER_COVERS, startingPrice } from "@/lib/data";
 
 export const SAVED_KEY = "asomdwoe-saved";
 
@@ -88,52 +88,37 @@ export function ProviderCard({ provider }: { provider: Provider }) {
   const cover = PROVIDER_COVERS[provider.id];
   return (
     <article className="provider-card feed-card">
-      <div className="feed-cover">
-        {cover && (
-          <img src={cover.src} alt={cover.alt} loading="lazy" />
-        )}
-        <span className="sample-photo-tag">Sample photo</span>
-        <div className="feed-cover-save">
-          <SaveButton providerId={provider.id} providerName={provider.firstName} />
+      <Link
+        href={`/providers/${provider.id}`}
+        className="feed-card-link"
+        aria-label={`View ${provider.firstName}'s profile`}
+      >
+        <div className="feed-cover">
+          {cover && (
+            <img src={cover.src} alt={cover.alt} loading="lazy" />
+          )}
+          <span className="sample-photo-tag">Sample photo</span>
         </div>
-      </div>
-      <div className="feed-body">
-        <div className="provider-top feed-top">
-          <span className="feed-avatar">
-            <Monogram firstName={provider.firstName} gender={provider.gender} />
-          </span>
-          <div>
-            <h3 className="provider-name">
-              {provider.firstName}{" "}
-              <VerifiedBadge verified={provider.verified} />
-            </h3>
-            <p className="provider-meta">
-              {provider.gender} therapist · {provider.area} · {provider.yearsExperience} years experience
-            </p>
+        <div className="feed-body">
+          <div className="provider-top feed-top">
+            <span className="feed-avatar">
+              <Monogram firstName={provider.firstName} gender={provider.gender} />
+            </span>
+            <div className="feed-name-block">
+              <h3 className="provider-name">
+                {provider.firstName}{" "}
+                <VerifiedBadge verified={provider.verified} />
+              </h3>
+              <p className="provider-meta">
+                {provider.area} · from {startingPrice(provider)}
+              </p>
+              <p className="rating-empty">★ No ratings yet</p>
+            </div>
           </div>
         </div>
-        <VerificationBadges verification={provider.verification} />
-        <div className="tag-list">
-          {provider.services.map((s) => (
-            <span className="tag" key={s.service}>{s.service}</span>
-          ))}
-        </div>
-        <p className="price-line">
-          <strong>{priceRange(provider)}</strong> per session
-          <span className="rating-empty"> · ★ No ratings yet</span>
-        </p>
-        <p className="avail">Available: {provider.availability}</p>
-        <div className="card-actions">
-          <Link className="btn btn-small" href={`/providers/${provider.id}`}>
-            View profile
-          </Link>
-          <Link className="btn btn-outline btn-small" href={`/request?provider=${provider.id}`}>
-            Request contact
-          </Link>
-        </div>
-        <p className="card-foot">
-          <Link href={`/providers/${provider.id}#report`}>Report this profile</Link>
-        </p>
+      </Link>
+      <div className="feed-cover-save">
+        <SaveButton providerId={provider.id} providerName={provider.firstName} />
       </div>
     </article>
   );

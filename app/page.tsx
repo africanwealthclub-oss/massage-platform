@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { PROVIDERS, IMAGES, SERVICE_GUIDE, FAQS, SERVICE_IMAGES } from "@/lib/data";
 import { ProviderCard } from "@/components/ProviderCard";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { FilterControls, applyFilters, EMPTY_FILTERS, type Filters } from "@/components/Filters";
 
 const STORIES: { id: string; label: string; img: string; alt: string }[] = [
@@ -31,18 +32,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container">
-          <h1>
-            Find your calm.<br />
-            <span className="gold">Book a verified therapist.</span>
-          </h1>
-          <p className="lede">
-            Asomdwoe connects you with verified massage therapists across Accra —
-            at your home, office or hotel. Private, discreet and professional.
-          </p>
-        </div>
-      </section>
+      <HeroSlideshow />
 
       <div className="container">
         <div className="stories-row" aria-label="Highlights">
