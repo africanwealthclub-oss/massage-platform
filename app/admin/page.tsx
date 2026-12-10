@@ -160,7 +160,13 @@ export default function AdminPage() {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar" aria-label="Admin navigation">
-        <span className="logo-mark" aria-hidden="true">A</span>
+        <div className="admin-brand">
+          <span className="logo-mark" aria-hidden="true">A</span>
+          <span className="admin-word">
+            <span className="admin-word-name">Asomdwoe</span>
+            <span className="admin-word-sub">Massage platform</span>
+          </span>
+        </div>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -171,11 +177,14 @@ export default function AdminPage() {
             onClick={() => setTab(t.id)}
           >
             {t.icon}
+            <span className="admin-nav-label">{t.label}</span>
           </button>
         ))}
         <button className="admin-nav-btn" title="Sign out" aria-label="Sign out" onClick={logout} style={{ marginTop: "auto" }}>
           ⎋
+          <span className="admin-nav-label">Sign out</span>
         </button>
+        <div className="admin-foot">Admin dashboard · Demo</div>
       </aside>
 
       <div className="admin-main">
