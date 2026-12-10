@@ -1,5 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Provider, Verification, formatGHS, priceRange } from "@/lib/data";
+import { Provider, Verification, formatGHS, priceRange, PROVIDER_COVERS } from "@/lib/data";
+
+export const SAVED_KEY = "asomdwoe-saved";
 
 export function Monogram({ firstName, gender }: { firstName: string; gender: string }) {
   return (
@@ -41,42 +46,95 @@ export function VerificationBadges({ verification }: { verification: Verificatio
   );
 }
 
-export function ProviderCard({ provider }: { provider: Provider }) {
+/** Save / favourite button. Demo only — stored in the browser. */
+export function SaveButton({ providerId, providerName }: { providerId: string; providerName: string }) {
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      if (raw) setSaved((JSON.parse(raw) as string[]).includes(providerId));
+    } catch {
+      // ignore
+    }
+  }, [providerId]);
+
+  const toggle = () => {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      const list: string[] = raw ? JSON.parse(raw) : [];
+      const next = saved ? list.filter((id) => id !== providerId) : [...list, providerId];
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+    setSaved(!saved);
+  };
+
   return (
-    <article className="provider-card">
-      <div className="provider-top">
-        <Monogram firstName={provider.firstName} gender={provider.gender} />
-        <div>
-          <h3 className="provider-name">
-            {provider.firstName}{" "}
-            <VerifiedBadge verified={provider.verified} />
-          </h3>
-          <p className="provider-meta">
-            {provider.gender} therapist · {provider.area} · {provider.yearsExperience} years experience
-          </p>
+    <button
+      type="button"
+      className={`save-btn${saved ? " saved" : ""}`}
+      aria-pressed={saved}
+      aria-label={saved ? `Remove ${providerName} from saved` : `Save ${providerName}`}
+      onClick={toggle}
+    >
+      {saved ? "♥ Saved" : "♡ Save"}
+    </button>
+  );
+}
+
+export function ProviderCard({ provider }: { provider: Provider }) {
+  const cover = PROVIDER_COVERS[provider.id];
+  return (
+    <article className="provider-card feed-card">
+      <div className="feed-cover">
+        {cover && (
+          <img src={cover.src} alt={cover.alt} loading="lazy" />
+        )}
+        <span className="sample-photo-tag">Sample photo</span>
+        <div className="feed-cover-save">
+          <SaveButton providerId={provider.id} providerName={provider.firstName} />
         </div>
       </div>
-      <VerificationBadges verification={provider.verification} />
-      <div className="tag-list">
-        {provider.services.map((s) => (
-          <span className="tag" key={s.service}>{s.service}</span>
-        ))}
+      <div className="feed-body">
+        <div className="provider-top feed-top">
+          <span className="feed-avatar">
+            <Monogram firstName={provider.firstName} gender={provider.gender} />
+          </span>
+          <div>
+            <h3 className="provider-name">
+              {provider.firstName}{" "}
+              <VerifiedBadge verified={provider.verified} />
+            </h3>
+            <p className="provider-meta">
+              {provider.gender} therapist · {provider.area} · {provider.yearsExperience} years experience
+            </p>
+          </div>
+        </div>
+        <VerificationBadges verification={provider.verification} />
+        <div className="tag-list">
+          {provider.services.map((s) => (
+            <span className="tag" key={s.service}>{s.service}</span>
+          ))}
+        </div>
+        <p className="price-line">
+          <strong>{priceRange(provider)}</strong> per session
+          <span className="rating-empty"> · ★ No ratings yet</span>
+        </p>
+        <p className="avail">Available: {provider.availability}</p>
+        <div className="card-actions">
+          <Link className="btn btn-small" href={`/providers/${provider.id}`}>
+            View profile
+          </Link>
+          <Link className="btn btn-outline btn-small" href={`/request?provider=${provider.id}`}>
+            Request contact
+          </Link>
+        </div>
+        <p className="card-foot">
+          <Link href={`/providers/${provider.id}#report`}>Report this profile</Link>
+        </p>
       </div>
-      <p className="price-line">
-        <strong>{priceRange(provider)}</strong> per session
-      </p>
-      <p className="avail">Available: {provider.availability}</p>
-      <div className="card-actions">
-        <Link className="btn btn-small" href={`/providers/${provider.id}`}>
-          View profile
-        </Link>
-        <Link className="btn btn-outline btn-small" href={`/request?provider=${provider.id}`}>
-          Request contact
-        </Link>
-      </div>
-      <p className="card-foot">
-        <Link href={`/providers/${provider.id}#report`}>Report this profile</Link>
-      </p>
     </article>
   );
 }

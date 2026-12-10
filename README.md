@@ -31,8 +31,20 @@ therapists in Accra, Ghana.
 
 The site ships a web app manifest (`/manifest.webmanifest`), an app icon (`/icon.svg`)
 and a minimal service worker (`/sw.js`), with an install banner when the browser offers
-installation. Provider avatars stay as initials monograms — no real people's photos.
-Wellness ambiance images are remote Unsplash URLs (visually checked, no people).
+installation.
+
+## Pictures & modern app UI
+
+Provider avatars stay as initials monograms — no real people's photos. Photos across
+the site are tasteful stock-style Unsplash images (spa still life, calm rooms, empty
+pool settings, close-ups of hands at work with no face visible), each checked to return
+200 and visually checked. Every photo is a SAMPLE placeholder, labelled "Sample photo"
+on cards and banners; provider cover photos show the kind of session, never a real
+named person, and are replaced with real provider photos at launch. The UI is app-like:
+a stories-style highlights row on Home, feed-style provider cards with cover photo,
+a mobile bottom tab bar, and social-profile provider pages (banner, avatar, stats row,
+photo grid, services list) with a save/favourite button (demo, browser localStorage).
+Ratings are honestly shown as "No ratings yet" — no ratings are invented.
 
 ## Honesty rules
 

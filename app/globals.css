@@ -171,6 +171,79 @@ main { flex: 1; padding-bottom: 48px; }
 .msg-you .msg-time { color: #b9ccc0; }
 .msg-them { align-self: flex-start; background: var(--cream); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
 
+/* ---- Modern app layer: stories, feed cards, social profiles, tab bar ---- */
+
+/* Stories row */
+.stories-row {
+  display: flex; gap: 14px; overflow-x: auto; padding: 18px 2px 6px;
+  scrollbar-width: none;
+}
+.stories-row::-webkit-scrollbar { display: none; }
+.story-chip {
+  background: none; border: none; display: flex; flex-direction: column; align-items: center;
+  gap: 6px; flex-shrink: 0; width: 72px;
+}
+.story-ring {
+  width: 64px; height: 64px; border-radius: 50%; padding: 3px;
+  background: linear-gradient(135deg, var(--gold), var(--green));
+  display: block;
+}
+.story-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--cream); display: block; }
+.story-chip.active .story-ring { background: var(--green); box-shadow: 0 0 0 3px var(--gold); }
+.story-label { font-size: 0.72rem; font-weight: 600; color: var(--green); text-align: center; line-height: 1.2; }
+
+/* Feed cards */
+.feed-card { padding: 0; overflow: hidden; }
+.feed-cover { position: relative; height: 180px; background: var(--green-soft); }
+.feed-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sample-photo-tag {
+  position: absolute; left: 10px; bottom: 10px; background: rgba(35, 75, 63, 0.85); color: var(--cream);
+  font-size: 0.7rem; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+}
+.feed-cover-save { position: absolute; right: 10px; top: 10px; }
+.feed-body { padding: 0 20px 20px; }
+.feed-top { margin-top: -28px; position: relative; }
+.feed-avatar .monogram { width: 64px; height: 64px; font-size: 1.6rem; border: 3px solid var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.rating-empty { color: var(--muted); font-size: 0.88rem; font-weight: 400; }
+
+/* Save button */
+.save-btn {
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.92); color: var(--green);
+  border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600;
+}
+.save-btn.saved { background: var(--green); color: var(--cream); border-color: var(--green); }
+
+/* Social profile header */
+.profile-banner { position: relative; margin-top: 16px; border-radius: var(--radius); overflow: hidden; height: 220px; background: var(--green-soft); }
+.profile-banner-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-banner .sample-photo-tag { left: 12px; bottom: 12px; }
+.profile-head { display: flex; gap: 14px; align-items: flex-start; margin-top: -32px; position: relative; padding: 0 8px; flex-wrap: wrap; }
+.profile-avatar .monogram { width: 84px; height: 84px; font-size: 2rem; border: 4px solid var(--cream); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.profile-id { flex: 1; min-width: 200px; padding-top: 36px; }
+.profile-actions { padding-top: 40px; }
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 8px;
+}
+.stat-cell { text-align: center; }
+.stat-cell .stat-num { font-size: 1.25rem; }
+.stat-cell .stat-label { font-size: 0.75rem; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.photo-grid img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: block; }
+
+/* Bottom tab bar (mobile app feel) */
+.tab-bar {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  background: var(--white); border-top: 1px solid var(--line);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.tab-bar-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.7rem; font-weight: 600; color: var(--muted); padding: 4px 0;
+}
+.tab-bar-icon { font-size: 1.3rem; line-height: 1; }
+.tab-bar-item.active { color: var(--green); }
+
 /* PWA install banner */
 .install-banner {
   position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
@@ -322,6 +395,11 @@ main { flex: 1; padding-bottom: 48px; }
   .header-inner { flex-wrap: wrap; }
   .hero { padding: 36px 0 48px; }
   .hero h1 { font-size: 2rem; }
+  main { padding-bottom: 120px; }
+  .tab-bar { display: flex; }
+  .install-banner { bottom: 76px; }
+  .profile-banner { height: 170px; }
+  .photo-grid img { height: 90px; }
 }
 
 /* ---------- expanded desktop admin sidebar (min-width:1024px) ---------- */

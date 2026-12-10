@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PROVIDERS, SERVICES } from "@/lib/data";
+import { PROVIDERS, SERVICES, IMAGES } from "@/lib/data";
 import { ProviderCard } from "@/components/ProviderCard";
 import { FilterControls, applyFilters, EMPTY_FILTERS, type Filters } from "@/components/Filters";
 import { BLOCKED_KEY } from "@/components/ReportBlock";
@@ -38,6 +38,13 @@ function ProvidersInner() {
           All profiles below are samples for this demo.
         </p>
       </div>
+
+      <img
+        className="img-banner"
+        style={{ marginTop: 24 }}
+        src={IMAGES.poolTerrace.src}
+        alt={IMAGES.poolTerrace.alt}
+      />
 
       <div className="search-card" style={{ marginTop: 24 }} role="search" aria-label="Filter providers">
         <FilterControls filters={filters} onChange={setFilters} />

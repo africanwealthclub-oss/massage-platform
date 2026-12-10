@@ -2,13 +2,32 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PROVIDERS, IMAGES, SERVICE_GUIDE, FAQS } from "@/lib/data";
+import { PROVIDERS, IMAGES, SERVICE_GUIDE, FAQS, SERVICE_IMAGES } from "@/lib/data";
 import { ProviderCard } from "@/components/ProviderCard";
 import { FilterControls, applyFilters, EMPTY_FILTERS, type Filters } from "@/components/Filters";
 
+const STORIES: { id: string; label: string; img: string; alt: string }[] = [
+  { id: "verified", label: "Verified", img: IMAGES.spaStillLife.src, alt: IMAGES.spaStillLife.alt },
+  { id: "new", label: "New", img: IMAGES.calmRoom.src, alt: IMAGES.calmRoom.alt },
+  { id: "experienced", label: "Most experienced", img: IMAGES.calmPool.src, alt: IMAGES.calmPool.alt },
+  { id: "service:Swedish", label: "Swedish", img: SERVICE_IMAGES.Swedish.src, alt: SERVICE_IMAGES.Swedish.alt },
+  { id: "service:Deep Tissue", label: "Deep Tissue", img: SERVICE_IMAGES["Deep Tissue"].src, alt: SERVICE_IMAGES["Deep Tissue"].alt },
+  { id: "service:Sports", label: "Sports", img: SERVICE_IMAGES.Sports.src, alt: SERVICE_IMAGES.Sports.alt },
+  { id: "service:Aromatherapy", label: "Aromatherapy", img: SERVICE_IMAGES.Aromatherapy.src, alt: SERVICE_IMAGES.Aromatherapy.alt },
+];
+
 export default function HomePage() {
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
-  const results = applyFilters(PROVIDERS, filters);
+  const [story, setStory] = useState("all");
+  const base = applyFilters(PROVIDERS, filters);
+  let results = base;
+  if (story === "verified") results = base.filter((p) => p.verified);
+  if (story === "new") results = base.filter((p) => !p.verified);
+  if (story === "experienced") results = [...base].sort((a, b) => b.yearsExperience - a.yearsExperience);
+  if (story.startsWith("service:")) {
+    const service = story.slice("service:".length);
+    results = base.filter((p) => p.services.some((s) => s.service === service));
+  }
 
   return (
     <>
@@ -26,6 +45,26 @@ export default function HomePage() {
       </section>
 
       <div className="container">
+        <div className="stories-row" aria-label="Highlights">
+          {STORIES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`story-chip${story === s.id ? " active" : ""}`}
+              aria-pressed={story === s.id}
+              onClick={() => setStory(story === s.id ? "all" : s.id)}
+            >
+              <span className="story-ring">
+                <img src={s.img} alt="" loading="lazy" />
+              </span>
+              <span className="story-label">{s.label}</span>
+            </button>
+          ))}
+        </div>
+        <p className="hint" style={{ textAlign: "center" }}>
+          Tap a highlight to filter the feed. All photos are samples.
+        </p>
+
         <div className="search-card" role="search" aria-label="Find a therapist">
           <FilterControls filters={filters} onChange={setFilters} />
           <p className="hint" style={{ marginTop: 12 }}>

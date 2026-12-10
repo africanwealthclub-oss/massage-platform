@@ -7,9 +7,10 @@ export interface Filters {
   service: string;
   gender: string;
   arrangement: string;
+  verifiedOnly: boolean;
 }
 
-export const EMPTY_FILTERS: Filters = { area: "", service: "", gender: "Any", arrangement: "" };
+export const EMPTY_FILTERS: Filters = { area: "", service: "", gender: "Any", arrangement: "", verifiedOnly: false };
 
 export function FilterControls({
   filters,
@@ -86,6 +87,19 @@ export function FilterControls({
             </p>
           )}
         </div>
+        <div className="field">
+          <label id="verified-label">Verification</label>
+          <div className="radio-row" role="group" aria-labelledby="verified-label">
+            <button
+              type="button"
+              className={`radio-pill${filters.verifiedOnly ? " active" : ""}`}
+              aria-pressed={filters.verifiedOnly}
+              onClick={() => onChange({ ...filters, verifiedOnly: !filters.verifiedOnly })}
+            >
+              ✓ Verified only
+            </button>
+          </div>
+        </div>
       </div>
       {arrangement?.group && (
         <p className="group-note" role="note">
@@ -110,6 +124,7 @@ export function applyFilters(
     if (filters.area && p.area !== filters.area) return false;
     if (filters.service && !p.services.some((s) => s.service === filters.service)) return false;
     if (gender !== "Any" && p.gender !== gender) return false;
+    if (filters.verifiedOnly && !p.verified) return false;
     return true;
   });
 }

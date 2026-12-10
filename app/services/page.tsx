@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IMAGES, SERVICE_GUIDE, servicePriceRange } from "@/lib/data";
+import { IMAGES, SERVICE_GUIDE, SERVICE_IMAGES, servicePriceRange } from "@/lib/data";
 
 export default function ServicesPage() {
   const relaxation = SERVICE_GUIDE.filter((s) => s.group === "Relaxation");
@@ -13,26 +13,28 @@ export default function ServicesPage() {
       <div className="cards-grid" style={{ marginTop: 16 }}>
         {items.map((s) => {
           const range = servicePriceRange(s.service);
+          const img = SERVICE_IMAGES[s.service];
           return (
-            <article className="provider-card" key={s.service}>
-              <div className="provider-top">
-                <span className="monogram female" aria-hidden="true">{s.service.charAt(0)}</span>
-                <div>
-                  <h3 className="provider-name">{s.service}</h3>
-                  <p className="provider-meta">{s.group}</p>
-                </div>
+            <article className="provider-card feed-card" key={s.service}>
+              <div className="feed-cover">
+                {img && <img src={img.src} alt={img.alt} loading="lazy" />}
+                <span className="sample-photo-tag">Sample photo</span>
               </div>
-              <p>{s.blurb}</p>
-              <p className="hint">Best for: {s.bestFor}</p>
-              {range && (
-                <p className="price-line">
-                  Sample prices on this demo: <strong>{range}</strong> per session
-                </p>
-              )}
-              <div className="card-actions">
-                <Link className="btn btn-outline btn-small" href={`/providers?service=${encodeURIComponent(s.service)}`}>
-                  Find {s.service} therapists →
-                </Link>
+              <div className="feed-body">
+                <h3 className="provider-name">{s.service}</h3>
+                <p className="provider-meta">{s.group}</p>
+                <p>{s.blurb}</p>
+                <p className="hint">Best for: {s.bestFor}</p>
+                {range && (
+                  <p className="price-line">
+                    Sample prices on this demo: <strong>{range}</strong> per session
+                  </p>
+                )}
+                <div className="card-actions">
+                  <Link className="btn btn-outline btn-small" href={`/providers?service=${encodeURIComponent(s.service)}`}>
+                    Find {s.service} therapists →
+                  </Link>
+                </div>
               </div>
             </article>
           );

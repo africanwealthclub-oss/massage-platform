@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Logo() {
   return (
@@ -86,5 +87,33 @@ export function DemoBanner() {
     <div className="demo-banner" role="note">
       Demo — all providers, prices and content on this site are SAMPLES
     </div>
+  );
+}
+
+/** App-like bottom tab bar (mobile). Desktop keeps the top navigation. */
+export function BottomTabBar() {
+  const pathname = usePathname();
+  const tabs = [
+    { href: "/", label: "Home", icon: "⌂" },
+    { href: "/providers", label: "Providers", icon: "◉" },
+    { href: "/messages", label: "Messages", icon: "✉" },
+    { href: "/account", label: "Account", icon: "👤" },
+  ];
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return (
+    <nav className="tab-bar" aria-label="App navigation">
+      {tabs.map((t) => (
+        <Link
+          key={t.href}
+          href={t.href}
+          className={`tab-bar-item${isActive(t.href) ? " active" : ""}`}
+          aria-current={isActive(t.href) ? "page" : undefined}
+        >
+          <span className="tab-bar-icon" aria-hidden="true">{t.icon}</span>
+          <span>{t.label}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }

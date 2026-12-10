@@ -75,9 +75,14 @@ export function getArrangement(id: string): Arrangement | undefined {
 
 /**
  * Wellness ambiance imagery. Remote Unsplash URLs, each checked to return
- * 200 and visually checked to show NO people — spa still life and a calm
- * pool setting only. Provider avatars stay as initials monograms; no real
- * people's photos are used anywhere in this demo.
+ * 200 and visually checked to be tasteful and professional: spa still life,
+ * calm rooms, empty pool settings, and close-ups of hands at work with NO
+ * face visible. Nothing explicit, nothing suggestive.
+ *
+ * Provider cover photos are SAMPLE placeholders, always labelled as such —
+ * they are never presented as a real named person. The monogram avatar is
+ * the provider's identity mark; the photo shows the kind of session, not
+ * the person. Real provider photos replace these placeholders at launch.
  */
 export const IMAGES = {
   spaStillLife: {
@@ -88,6 +93,56 @@ export const IMAGES = {
     src: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=1200&q=80",
     alt: "A calm outdoor pool lined with palm trees",
   },
+  hotStones: {
+    src: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1200&q=80",
+    alt: "Warm stones resting on a back during a hot stone massage, face not shown",
+  },
+  backHands: {
+    src: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=80",
+    alt: "A therapist's hands working on a back, faces not shown",
+  },
+  oilHands: {
+    src: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80",
+    alt: "Hands pouring massage oil from a small amber bottle",
+  },
+  neckHands: {
+    src: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1200&q=80",
+    alt: "A therapist's hands massaging shoulders and neck, face not shown",
+  },
+  gym: {
+    src: "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80",
+    alt: "An empty, calm gym with treadmills and weights",
+  },
+  calmRoom: {
+    src: "https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?auto=format&fit=crop&w=1200&q=80",
+    alt: "A calm, sunlit bedroom set for a home massage session",
+  },
+  poolTerrace: {
+    src: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80",
+    alt: "A quiet pool terrace with sun loungers and greenery",
+  },
+};
+
+/** Sample cover photo per provider, matched to their main service. */
+export const PROVIDER_COVERS: Record<string, { src: string; alt: string }> = {
+  ama: IMAGES.backHands,
+  kofi: IMAGES.gym,
+  akosua: IMAGES.hotStones,
+  yaw: IMAGES.neckHands,
+  efua: IMAGES.oilHands,
+  kwame: IMAGES.calmPool,
+  abena: IMAGES.spaStillLife,
+};
+
+/** Sample photo per service, used on the services guide and story chips. */
+export const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  Swedish: IMAGES.backHands,
+  "Deep Tissue": IMAGES.neckHands,
+  Sports: IMAGES.gym,
+  Aromatherapy: IMAGES.oilHands,
+  Reflexology: IMAGES.calmRoom,
+  "Hot Stone": IMAGES.hotStones,
+  Prenatal: IMAGES.spaStillLife,
 };
 
 export interface ServiceGuide {
