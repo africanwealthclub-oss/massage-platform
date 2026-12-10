@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
+export function Logo() {
+  return (
+    <Link href="/" className="logo" aria-label="Asomdwoe home">
+      <span className="logo-mark" aria-hidden="true">A</span>
+      <span>
+        <span className="logo-name">Asomdwoe</span>
+        <br />
+        <span className="logo-tag">Find your calm</span>
+      </span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Logo />
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label="Toggle navigation"
+        >
+          {open ? "✕ Close" : "☰ Menu"}
+        </button>
+        <nav className={`main-nav${open ? " open" : ""}`} aria-label="Main navigation">
+          <Link href="/" onClick={() => setOpen(false)}>Home</Link>
+          <Link href="/providers" onClick={() => setOpen(false)}>Providers</Link>
+          <Link href="/register" onClick={() => setOpen(false)}>Register as a provider</Link>
+          <Link href="/safety" onClick={() => setOpen(false)}>Safety</Link>
+          <Link href="/account" onClick={() => setOpen(false)}>Account</Link>
+          <Link href="/admin" onClick={() => setOpen(false)}>Admin</Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div>
+          <h3>Asomdwoe</h3>
+          <p>Find your calm. Book a verified therapist.</p>
+          <p className="footer-note">
+            A demo website for Accra, Ghana. All providers, prices and content on this site are samples.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <p><Link href="/providers">Find a therapist</Link></p>
+          <p><Link href="/register">Register as a provider</Link></p>
+          <p><Link href="/request">Request contact</Link></p>
+        </div>
+        <div>
+          <h3>Trust</h3>
+          <p><Link href="/safety">Safety &amp; Terms</Link></p>
+          <p><Link href="/account">Your account</Link></p>
+          <p><Link href="/admin">Admin demo</Link></p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function DemoBanner() {
+  return (
+    <div className="demo-banner" role="note">
+      Demo — all providers, prices and content on this site are SAMPLES
+    </div>
+  );
+}
