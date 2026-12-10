@@ -18,7 +18,6 @@ export default function ServicesPage() {
             <article className="provider-card feed-card" key={s.service}>
               <div className="feed-cover">
                 {img && <img src={img.src} alt={img.alt} loading="lazy" />}
-                <span className="sample-photo-tag">Sample photo</span>
               </div>
               <div className="feed-body">
                 <h3 className="provider-name">{s.service}</h3>
@@ -30,6 +29,7 @@ export default function ServicesPage() {
                     Sample prices on this demo: <strong>{range}</strong> per session
                   </p>
                 )}
+                <p className="feed-sample-note">Sample photo</p>
                 <div className="card-actions">
                   <Link className="btn btn-outline btn-small" href={`/providers?service=${encodeURIComponent(s.service)}`}>
                     Find {s.service} therapists →

@@ -79,7 +79,7 @@ export function SaveButton({ providerId, providerName }: { providerId: string; p
       aria-label={saved ? `Remove ${providerName} from saved` : `Save ${providerName}`}
       onClick={toggle}
     >
-      {saved ? "♥ Saved" : "♡ Save"}
+      {saved ? "♥" : "♡"}
     </button>
   );
 }
@@ -97,7 +97,6 @@ export function ProviderCard({ provider }: { provider: Provider }) {
           {cover && (
             <img src={cover.src} alt={cover.alt} loading="lazy" />
           )}
-          <span className="sample-photo-tag">Sample photo</span>
         </div>
         <div className="feed-body">
           <div className="provider-top feed-top">
@@ -115,6 +114,7 @@ export function ProviderCard({ provider }: { provider: Provider }) {
               <p className="rating-empty">★ No ratings yet</p>
             </div>
           </div>
+          <p className="feed-sample-note">Sample photo</p>
         </div>
       </Link>
       <div className="feed-cover-save">
